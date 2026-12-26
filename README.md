@@ -1,6 +1,7 @@
 # AWS 3-Tier Architecture: Feedback Application
 
 A scalable, secure three-tier web application on AWS (region **ap-south-1, Mumbai**). Users submit feedback through a web form; Nginx serves the form and forwards API calls through an internal load balancer to a Flask backend, which stores each entry in Amazon RDS MySQL.
+📄 **Project report:** [Download the PDF](https://github.com/Bhagyashree2993/aws-3tier-architecture/raw/main/AWS_3Tier_Project_Report_1.pdf)
 
 ![Architecture diagram](docs/architecture.svg)
 
