@@ -1,0 +1,67 @@
+<svg id="d" xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5563"/></marker></defs>
+<rect width="1200" height="1060" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="700" fill="#1d232b">AWS 3-Tier Feedback Application — ap-south-1 (Mumbai)</text>
+<text x="40" y="76" font-size="16" fill="#5b6470">Traffic enters only through the public ALB and moves one tier at a time</text>
+<!-- users -->
+<rect x="480" y="100" width="240" height="52" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="600" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="#1d232b">Users' browsers</text>
+<!-- VPC -->
+<rect x="30" y="180" width="1140" height="850" rx="12" fill="none" stroke="#4a5563" stroke-width="2"/>
+<text x="50" y="210" font-size="17" font-weight="700" fill="#1d232b">3tier-vpc · 10.0.0.0/16</text>
+<rect x="470" y="226" width="260" height="44" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="600" y="254" text-anchor="middle" font-size="16" fill="#1d232b">Internet Gateway (3tier-igw)</text>
+<text x="315" y="300" text-anchor="middle" font-size="14" fill="#5b6470">Availability Zone ap-south-1a</text>
+<text x="885" y="300" text-anchor="middle" font-size="14" fill="#5b6470">Availability Zone ap-south-1b</text>
+<!-- web tier band -->
+<rect x="50" y="312" width="1100" height="230" rx="10" fill="#eef4fb"/>
+<text x="70" y="338" font-size="16" font-weight="700" fill="#1d4f8a">WEB TIER · public subnets (route 0.0.0.0/0 → IGW)</text>
+<rect x="150" y="352" width="900" height="50" rx="10" fill="#dbe9fb" stroke="#2f6fbd" stroke-width="2.5"/>
+<text x="600" y="383" text-anchor="middle" font-size="17" font-weight="700" fill="#1d232b">Public ALB: public-web-alb · internet-facing · HTTP 80 · public-alb-sg</text>
+<rect x="70" y="420" width="490" height="108" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="640" y="420" width="490" height="108" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="95" y="436" width="230" height="62" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="210" y="462" text-anchor="middle" font-size="16" font-weight="700" fill="#1d232b">web-server-1</text>
+<text x="210" y="484" text-anchor="middle" font-size="13" fill="#5b6470">Nginx :80 · web-sg</text>
+<rect x="345" y="436" width="190" height="62" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="440" y="462" text-anchor="middle" font-size="16" font-weight="700" fill="#1d232b">NAT gateway</text>
+<text x="440" y="484" text-anchor="middle" font-size="13" fill="#5b6470">3tier-nat · Elastic IP</text>
+<text x="545" y="518" text-anchor="end" font-size="13" fill="#5b6470">public-web-1a · 10.0.1.0/24</text>
+<text x="1115" y="518" text-anchor="end" font-size="13" fill="#5b6470">public-web-1b · 10.0.2.0/24</text>
+<!-- app tier -->
+<rect x="50" y="562" width="1100" height="230" rx="10" fill="#eef8f1"/>
+<text x="1130" y="588" text-anchor="end" font-size="16" font-weight="700" fill="#1f6b3a">APP TIER · private subnets (route 0.0.0.0/0 → NAT)</text>
+<rect x="150" y="602" width="900" height="50" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="600" y="633" text-anchor="middle" font-size="17" font-weight="700" fill="#1d232b">Internal ALB: app-internal-alb · HTTP 80 → port 5000 · internal-alb-sg</text>
+<rect x="70" y="670" width="490" height="108" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="640" y="670" width="490" height="108" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="95" y="686" width="230" height="62" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="210" y="712" text-anchor="middle" font-size="16" font-weight="700" fill="#1d232b">app-server-1</text>
+<text x="210" y="734" text-anchor="middle" font-size="13" fill="#5b6470">Flask/gunicorn :5000 · app-sg</text>
+<text x="545" y="768" text-anchor="end" font-size="13" fill="#5b6470">private-app-1a · 10.0.3.0/24</text>
+<text x="1115" y="768" text-anchor="end" font-size="13" fill="#5b6470">private-app-1b · 10.0.4.0/24</text>
+<!-- db tier -->
+<rect x="50" y="812" width="1100" height="200" rx="10" fill="#fbf3ea"/>
+<text x="70" y="838" font-size="16" font-weight="700" fill="#8a4b12">DATABASE TIER · isolated subnets (local route only)</text>
+<rect x="70" y="852" width="490" height="146" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="640" y="852" width="490" height="146" rx="10" fill="none" stroke="#7a8592" stroke-dasharray="6 5"/>
+<rect x="770" y="872" width="230" height="74" rx="10" fill="#fff" stroke="#4a5563" stroke-width="1.5"/>
+<text x="885" y="900" text-anchor="middle" font-size="16" font-weight="700" fill="#1d232b">feedback-db</text>
+<text x="885" y="922" text-anchor="middle" font-size="13" fill="#5b6470">RDS MySQL :3306 · db-sg</text>
+<text x="885" y="938" text-anchor="middle" font-size="12" fill="#5b6470">database feedbackdb</text>
+<text x="545" y="988" text-anchor="end" font-size="13" fill="#5b6470">private-db-1a · 10.0.5.0/24</text>
+<text x="1115" y="988" text-anchor="end" font-size="13" fill="#5b6470">private-db-1b · 10.0.6.0/24</text>
+<text x="315" y="930" text-anchor="middle" font-size="13" fill="#5b6470">Second AZ for threetier-db-subnet-group</text>
+<!-- arrows -->
+<g fill="none" stroke="#4a5563" stroke-width="1.8">
+<path d="M600 152V226" marker-end="url(#a)"/>
+<path d="M600 270V352" marker-end="url(#a)"/>
+<path d="M210 402V436" marker-end="url(#a)"/>
+<path d="M210 498V602" marker-end="url(#a)"/>
+<path d="M210 652V686" marker-end="url(#a)"/>
+<path d="M325 717H885V872" marker-end="url(#a)"/>
+</g>
+<text x="232" y="560" font-size="13" fill="#5b6470">/api/ via Nginx proxy</text>
+<text x="450" y="612" font-size="12" fill="#5b6470" display="none"></text>
+<text x="345" y="708" font-size="13" fill="#5b6470">MySQL 3306</text>
+</svg>
